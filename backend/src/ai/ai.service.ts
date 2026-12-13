@@ -19,7 +19,7 @@ type SupportedAiProvider = 'gemini' | 'groq' | 'openrouter';
 
 const DEFAULT_MODELS: Record<SupportedAiProvider, string> = {
   gemini: 'gemini-3.5-flash-lite',
-  groq: 'llama-3.3-70b-versatile',
+  groq: 'openai/gpt-oss-20b',
   openrouter: 'openrouter/free',
 };
 
