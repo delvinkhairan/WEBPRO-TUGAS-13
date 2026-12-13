@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:3000
+
+### 1. CREATE - Tambah buku baru
+POST {{baseUrl}}/books
+Content-Type: application/json
+
+{
+  "judul": "Clean Code",
+  "penulis": "Robert C. Martin",
+  "kategori": "Teknologi",
+  "tahunTerbit": 2008,
+  "stok": 5,
+  "tersedia": true,
+  "deskripsi": "Panduan praktis menulis kode yang rapi, mudah dibaca, dan mudah dirawat."
+}
+
+### 2. READ ALL - Ambil semua buku
+GET {{baseUrl}}/books
+
+### 3. READ FILTER (WHERE) - Filter kategori Teknologi dan tersedia
+GET {{baseUrl}}/books?kategori=Teknologi&tersedia=true
+
+### 4. READ SEARCH (WHERE OR) - Pencarian kata kunci
+GET {{baseUrl}}/books?search=clean
+
+### 5. READ STATS (COUNT + GROUP BY) - Statistik katalog buku
+GET {{baseUrl}}/books/stats
+
+### 6. READ ONE - Ambil detail buku berdasarkan ID
+GET {{baseUrl}}/books/1
+
+### 7. UPDATE - Perbarui stok dan status buku
+PATCH {{baseUrl}}/books/1
+Content-Type: application/json
+
+{
+  "stok": 0,
+  "tersedia": false
+}
+
+### 8. DELETE - Hapus buku berdasarkan ID
+DELETE {{baseUrl}}/books/1
